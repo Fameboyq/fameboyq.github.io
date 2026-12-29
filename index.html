@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fameboyq — Aether Suite | Open-Source Rust Tools, Minecraft 26.3 Mods & AI Agent Skills</title>
+  <meta name="description" content="Open-source Rust single-executable Windows utilities, Minecraft 26.3 Fabric client mods, and executable AI Agent Skills built by Fameboyq." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --elevated: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #22c55e;
+      --radius: 10px;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 15px; letter-spacing: -0.02em;
+      color: var(--text); text-decoration: none;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13px; }
+    .nav-links a { color: var(--secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; color: var(--secondary);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 6px; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 17px; color: var(--secondary); max-width: 660px; margin-bottom: 28px;
+    }
+    .stats {
+      display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 28px;
+      font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .stat strong { color: var(--text); font-size: 18px; display: block; }
+    .stat span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .cmd-bar {
+      display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; font-family: var(--mono); font-size: 13px;
+    }
+    .cmd-bar .prompt { color: var(--accent); font-weight: 700; }
+    .btn {
+      appearance: none; border: 1px solid var(--border-strong);
+      background: var(--elevated); color: var(--text);
+      font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 6px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #242429; }
+    .btn-primary { background: var(--text); color: #09090b; border-color: var(--text); }
+    .btn-primary:hover { background: #e4e4e7; }
+
+    section.group { padding: 48px 0 8px; }
+    .group-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 18px; gap: 12px; flex-wrap: wrap;
+    }
+    .group-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .group-head span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+    .tag {
+      font-family: var(--mono); font-size: 11px; color: var(--secondary);
+      background: var(--elevated); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 5px;
+    }
+    .card p { font-size: 13px; color: var(--secondary); }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
+    }
+    .star-badge { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-actions { display: flex; gap: 6px; }
+
+    footer {
+      margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--secondary); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#"><span class="dot"></span> Aether Suite</a>
+      <div class="nav-links">
+        <a href="#rust">Rust Tools</a>
+        <a href="#skills">AI Skills</a>
+        <a href="#minecraft">Minecraft 26.3</a>
+        <a href="https://github.com/Fameboyq" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> OPEN-SOURCE · MIT LICENSED · ZERO TELEMETRY</div>
+      <h1>Small, fast tools built without bloat.</h1>
+      <p class="lead">
+        The Aether Suite by <strong>Fameboyq</strong> — sub-megabyte single-executable Rust utilities for Windows,
+        client-side Fabric mods for Minecraft 26.3, and executable Agent Skills for Claude Code, Codex, Cursor, and ChatGPT.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>8</strong><span>Open-Source Repos</span></div>
+        <div class="stat"><strong id="totalStars">—</strong><span>GitHub Stars</span></div>
+        <div class="stat"><strong>315 KB</strong><span>Smallest Rust EXE</span></div>
+        <div class="stat"><strong>26.3</strong><span>Fabric Java 25</span></div>
+      </div>
+      <div class="cmd-bar">
+        <span class="prompt">$</span>
+        <code id="installCmd">npx skills add Fameboyq/AetherSkills</code>
+        <button class="btn" id="copyBtn">Copy</button>
+      </div>
+    </section>
+
+    <section class="group" id="rust">
+      <div class="group-head">
+        <h2>Rust Single-EXE Utilities</h2>
+        <span>Native Windows binaries · No Electron · No installers</span>
+      </div>
+      <div class="grid">
+        <article class="card" data-repo="AetherEngine">
+          <div>
+            <div class="card-top"><h3>AetherEngine</h3><span class="tag">2.7 MB · Rust</span></div>
+            <p style="margin-top: 8px;">Open-source live wallpaper engine for Windows 10 &amp; 11 (24H2) with 4K video streaming, 60 FPS shaders, 0% GPU in games, 12 themes, and a live GitHub Community Workshop.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherEngine">★ —</span>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/Fameboyq/AetherEngine" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherEngine/releases/latest" target="_blank" rel="noopener">Download .exe</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="AetherDrop">
+          <div>
+            <div class="card-top"><h3>AetherDrop</h3><span class="tag">315 KB · Rust</span></div>
+            <p style="margin-top: 8px;">Local Wi-Fi AirDrop between Windows, iPhone, Android, and Mac. Scan the QR code in your phone browser — zero phone app, streaming transfers, clipboard sync, and optional PIN lock.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherDrop">★ —</span>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/Fameboyq/AetherDrop" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherDrop/releases/latest" target="_blank" rel="noopener">Download .exe</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="AetherClip">
+          <div>
+            <div class="card-top"><h3>AetherClip</h3><span class="tag">Zero Crates · Rust</span></div>
+            <p style="margin-top: 8px;">Rolling 30–60s instant replay buffer, fast CLI trimmer, and drag-and-drop 2-pass video compressor guaranteed under Discord's 10 MB upload limit.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherClip">★ —</span>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/Fameboyq/AetherClip" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherClip/releases/latest" target="_blank" rel="noopener">Download .exe</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="skills">
+      <div class="group-head">
+        <h2>AI Agent Skills</h2>
+        <span>Claude Code · Codex · Cursor · Antigravity · ChatGPT</span>
+      </div>
+      <div class="grid">
+        <article class="card" data-repo="AetherSkills">
+          <div>
+            <div class="card-top"><h3>AetherSkills</h3><span class="tag">6 Executable Skills</span></div>
+            <p style="margin-top: 8px;">Zero-dependency Python &amp; FFmpeg agent skill suite: <code>aether-cut</code> (video/Shorts/captions/QA), <code>aether-design</code> (anti-slop UI &amp; WCAG 2.2), <code>aether-ship</code>, <code>aether-mc</code>, <code>aether-rust-exe</code>, and <code>aether-thumbnail</code>.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherSkills">★ —</span>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherSkills" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="minecraft">
+      <div class="group-head">
+        <h2>Minecraft 26.3 Fabric Client Mods</h2>
+        <span>100% Client-Side · Java 25 · Works on any server</span>
+      </div>
+      <div class="grid">
+        <article class="card" data-repo="AetherHUD">
+          <div>
+            <div class="card-top"><h3>AetherHUD</h3><span class="tag">Fabric 26.3</span></div>
+            <p style="margin-top: 8px;">7 modular HUD widgets (FPS, Ping, XYZ + Nether converter, Biome/Clock, Speed, Armor durability, Potions), drag-and-drop editor (<code>H</code>), smooth scroll zoom (<code>C</code>), and Fullbright (<code>G</code>).</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherHUD">★ —</span>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/Fameboyq/AetherHUD" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-primary" href="https://modrinth.com/mod/aetherhud-fabric" target="_blank" rel="noopener">Modrinth</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="AetherAssist">
+          <div>
+            <div class="card-top"><h3>AetherAssist</h3><span class="tag">Fabric 26.3</span></div>
+            <p style="margin-top: 8px;">Client-side in-game AI assistant (<code>K</code> / <code>/ask</code>) aware of your held item, biome, and coordinates. Works offline out of the box or with free Groq, Gemini, Ollama, and OpenAI.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherAssist">★ —</span>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/Fameboyq/AetherAssist" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-primary" href="https://modrinth.com/mod/aetherassist" target="_blank" rel="noopener">Modrinth</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="AetherWaypoints">
+          <div>
+            <div class="card-top"><h3>AetherWaypoints</h3><span class="tag">Fabric 26.3</span></div>
+            <p style="margin-top: 8px;">Clean tactical compass bar with live distance markers, automatic death waypoints, Nether ↔ Overworld portal sync (<code>÷8 / ×8</code>), and in-game manager (<code>B</code>).</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherWaypoints">★ —</span>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherWaypoints" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="AetherSort">
+          <div>
+            <div class="card-top"><h3>AetherSort</h3><span class="tag">Fabric 26.3</span></div>
+            <p style="margin-top: 8px;">1-click inventory &amp; chest sorting (<code>R</code> or middle-click) with stack merging plus automatic hotbar block &amp; tool refill when items run out.</p>
+          </div>
+          <div class="card-foot">
+            <span class="star-badge" data-stars="AetherSort">★ —</span>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/Fameboyq/AetherSort" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Fameboyq — Aether Suite (MIT License)</span>
+      <div style="display:flex; gap:16px;">
+        <a href="https://github.com/Fameboyq" target="_blank" rel="noopener">GitHub Profile</a>
+        <a href="https://modrinth.com/mod/aetherhud-fabric" target="_blank" rel="noopener">Modrinth</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('copyBtn').onclick = async () => {
+      const cmd = document.getElementById('installCmd').textContent;
+      try { await navigator.clipboard.writeText(cmd); } catch {}
+      document.getElementById('copyBtn').textContent = 'Copied';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy'; }, 1800);
+    };
+
+    fetch('https://api.github.com/users/Fameboyq/repos?per_page=100')
+      .then(r => r.ok ? r.json() : [])
+      .then(repos => {
+        if (!Array.isArray(repos)) return;
+        let total = 0;
+        const map = {};
+        for (const r of repos) {
+          total += r.stargazers_count || 0;
+          map[r.name] = r.stargazers_count || 0;
+        }
+        document.getElementById('totalStars').textContent = total;
+        document.querySelectorAll('[data-stars]').forEach(el => {
+          const name = el.getAttribute('data-stars');
+          if (name in map) el.textContent = '★ ' + map[name];
+        });
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
